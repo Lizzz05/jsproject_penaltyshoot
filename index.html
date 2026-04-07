@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penalty Shootout Championship</title>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       HOME SCREEN: Initial landing page
+       ========================================== -->
+  <div id="home" class="screen active">
+    <div class="glass-panel hero">
+      <h1>⚽ Penalty Shootout</h1>
+      <p>Championship simulator with AI Analytics!</p>
+      
+      <!-- Action buttons -->
+      <button class="primary-btn" onclick="showTeams()">Start Game</button>
+      <button class="secondary-btn" onclick="toggleInstructions()">How to Play</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       TEAM SELECTION SCREEN
+       ========================================== -->
+  <div id="teams-screen" class="screen">
+    <div class="glass-panel">
+      <h2>Select Your Team</h2>
+
+      <div class="team-container">
+        <!-- Replaced standard emojis with flag CDN SVGs for consistent cross-browser rendering on Windows -->
+        <div class="teams">
+          <div class="team" onclick="selectTeam(this, 'Brazil')"><img src="https://flagcdn.com/w40/br.png" width="24" alt="Brazil Flag" class="flag-icon"> Brazil</div>
+          <div class="team" onclick="selectTeam(this, 'Argentina')"><img src="https://flagcdn.com/w40/ar.png" width="24" alt="Argentina Flag" class="flag-icon"> Argentina</div>
+          <div class="team" onclick="selectTeam(this, 'France')"><img src="https://flagcdn.com/w40/fr.png" width="24" alt="France Flag" class="flag-icon"> France</div>
+          <div class="team" onclick="selectTeam(this, 'Germany')"><img src="https://flagcdn.com/w40/de.png" width="24" alt="Germany Flag" class="flag-icon"> Germany</div>
+          <div class="team" onclick="selectTeam(this, 'Spain')"><img src="https://flagcdn.com/w40/es.png" width="24" alt="Spain Flag" class="flag-icon"> Spain</div>
+        </div>
+
+        <button id="startBtn" class="primary-btn" onclick="simulateLoading()" disabled>Start Match</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       LOADING SCREEN: Simulates match preparation
+       ========================================== -->
+  <div id="loading-screen" class="screen">
+    <div class="glass-panel hero">
+        <div class="spinner"></div>
+        <h2>Preparing Pitch...</h2>
+        <p>Loading AI Goalkeeper Data</p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       GAMEPLAY SCREEN: The main interactive pitch
+       ========================================== -->
+  <div id="game" class="screen">
+    <div class="glass-panel game-panel">
+      
+      <!-- Top controls & Status Trackers -->
+      <div class="scoreboard">
+        <!-- Player Score Side -->
+        <div class="team-score">
+          <h3 id="player-banner">Player Team</h3>
+          <div id="player-tracker" class="tracker"></div>
+        </div>
+
+        <!-- Center Match Stats -->
+        <div class="score-center">
+          <h2 id="match">vs</h2>
+          <p id="score">0 - 0</p>
+          <p id="round-info">Round 1 / 5</p>
+        </div>
+
+        <!-- CPU Score Side -->
+        <div class="team-score right-align">
+          <h3 id="cpu-banner">CPU Team</h3>
+          <div id="cpu-tracker" class="tracker"></div>
+        </div>
+      </div>
+      
+      <!-- Middle Control Banner -->
+      <div class="controls-row">
+        <p id="turn" class="turn-banner">Your Turn</p>
+        <button id="pauseBtn" class="secondary-btn small-btn" onclick="togglePause()">⏸ Pause</button>
+      </div>
+
+      <!-- The Football Pitch Container -->
+      <div class="stadium">
+        <!-- Goalpost Area (Clickable when shooting) -->
+        <div class="goal" onclick="shoot(event)">
+          <div id="keeper">🧤</div>
+          <div id="target"></div>
+        </div>
+
+        <!-- Ball and Player Avatars -->
+        <div id="ball">⚽</div>
+      </div>
+
+      <!-- Instruction Feedback Text -->
+      <h3 id="result" class="result-text">Click inside goal to shoot</h3>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       END GAME SCREEN: Display results
+       ========================================== -->
+  <div id="end-screen" class="screen">
+    <div class="glass-panel hero">
+      <h1 id="end-title">Game Over!</h1>
+      <h2 id="end-score">Score: 0 - 0</h2>
+      <p id="end-message"></p>
+      
+      <!-- Persistent Lifetime Stats retrieved from localStorage -->
+      <div class="stats-panel">
+        <h3>Lifetime Stats</h3>
+        <p>Wins: <span id="stat-wins">0</span></p>
+        <p>Losses: <span id="stat-losses">0</span></p>
+      </div>
+
+      <button class="primary-btn" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODALS: Instructions Overlay
+       ========================================== -->
+  <div id="instructions-modal" class="modal-overlay">
+      <div class="glass-panel modal-content">
+          <h2>How to Play</h2>
+          <ul style="text-align: left; line-height: 1.6;">
+              <li><strong>Shooting (Your Turn):</strong> Click anywhere inside the white goalpost to kick the ball to that spot.</li>
+              <li><strong>Defending (CPU Turn):</strong> When the CPU kicks, use your keyboard's <strong>Left, Up, or Right Arrows</strong> to dive and save the ball.</li>
+              <li><strong>Rules:</strong> Standard 5 rounds. If tied after 5 shots, it enters Sudden Death mode!</li>
+              <li><strong>AI Goalie:</strong> The computer learns! If you keep kicking left, it will start predicting your patterns. Be unpredictable!</li>
+          </ul>
+          <button class="primary-btn" onclick="toggleInstructions()">Got it!</button>
+      </div>
+  </div>
+
+  <!-- Main Game Logic Execution -->
+  <script src="script.js"></script>
+</body>
+</html>
